@@ -1,0 +1,25 @@
+@startuml c4-container
+!include <C4/C4_Container>
+
+title Контейнеры: Telegram-бот погоды и курсов валют
+
+Person(user, "Пользователь", "Пишет боту команды")
+
+System_Ext(telegram, "Telegram Bot API", "Доставляет обновления и сообщения")
+System_Ext(weatherApi, "WeatherAPI.com", "Текущая погода, нужен API-ключ")
+System_Ext(frankfurter, "Frankfurter", "Курсы валют ЕЦБ, без ключа")
+
+System_Boundary(botSystem, "Бот погоды и валют") {
+  Container(tunnel, "Туннель", "cloudflared", "Публичный HTTPS-адрес, проксирует на localhost:3002")
+  Container(backend, "Backend бота", "Node.js, Hono", "Принимает webhook, разбирает команды, ходит во внешние API, отвечает пользователю")
+}
+
+Rel(user, telegram, "Команды и ответы")
+Rel(telegram, tunnel, "POST /webhook", "HTTPS")
+Rel(tunnel, backend, "POST /webhook", "HTTP, localhost:3002")
+Rel(backend, telegram, "setWebhook, sendMessage", "HTTPS/JSON")
+Rel(backend, weatherApi, "GET /v1/current.json", "HTTPS/JSON")
+Rel(backend, frankfurter, "GET /v1/latest, /v1/currencies", "HTTPS/JSON")
+
+SHOW_LEGEND()
+@enduml

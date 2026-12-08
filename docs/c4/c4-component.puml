@@ -1,0 +1,51 @@
+@startuml c4-component
+!include <C4/C4_Component>
+
+title Компоненты: Backend бота (presentation → application → adapters)
+
+System_Ext(telegram, "Telegram Bot API", "Обновления и сообщения")
+System_Ext(weatherApi, "WeatherAPI.com", "Текущая погода")
+System_Ext(frankfurter, "Frankfurter", "Курсы валют ЕЦБ")
+
+Container_Boundary(backend, "Backend бота (Node.js, Hono)") {
+  Boundary(presentation, "presentation") {
+    Component(httpApp, "httpApp", "onListen-колбэк", "При старте регистрирует webhook")
+    Component(webhookRouter, "telegramWebhookRouter", "Hono router", "POST /webhook: проверяет секрет, достаёт сообщение")
+    Component(commandRouter, "telegramCommandRouter", "JS-объект", "Разбирает команду и аргументы, выбирает use case")
+  }
+
+  Boundary(application, "application") {
+    Component(startUC, "startUseCase", "use case", "Приветствие и список команд")
+    Component(weatherUC, "getWeatherUseCase", "use case", "Проверяет город, формирует текст погоды")
+    Component(convertUC, "convertCurrencyUseCase", "use case", "Проверяет сумму и валюту, считает USD")
+    Component(unknownUC, "unknownCommandUseCase", "use case", "Подсказка на непонятный ввод")
+  }
+
+  Boundary(adapters, "adapters") {
+    Component(telegramClient, "telegramApiClient", "fetch", "setWebhook, sendMessage")
+    Component(weatherClient, "weatherApiClient", "fetch", "getCurrentWeather(city) → данные или null")
+    Component(frankfurterClient, "frankfurterApiClient", "fetch", "getRateToUsd(currency), getCurrencies()")
+  }
+}
+
+Rel(telegram, webhookRouter, "POST /webhook", "HTTPS через туннель")
+Rel(webhookRouter, commandRouter, "handle(chatId, text)")
+Rel(commandRouter, startUC, "/start")
+Rel(commandRouter, weatherUC, "/weather")
+Rel(commandRouter, convertUC, "/convert")
+Rel(commandRouter, unknownUC, "всё остальное")
+
+Rel(httpApp, telegramClient, "setWebhook")
+Rel(startUC, telegramClient, "sendMessage")
+Rel(unknownUC, telegramClient, "sendMessage")
+Rel(weatherUC, weatherClient, "getCurrentWeather")
+Rel(weatherUC, telegramClient, "sendMessage")
+Rel(convertUC, frankfurterClient, "getRateToUsd, getCurrencies")
+Rel(convertUC, telegramClient, "sendMessage")
+
+Rel(telegramClient, telegram, "HTTPS/JSON")
+Rel(weatherClient, weatherApi, "HTTPS/JSON")
+Rel(frankfurterClient, frankfurter, "HTTPS/JSON")
+
+SHOW_LEGEND()
+@enduml
