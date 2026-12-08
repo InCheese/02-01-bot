@@ -6,7 +6,7 @@ import { telegramApiClient } from "../adapters/telegram-api-client.mjs";
 
 // Публичный HTTPS-адрес, по которому Telegram будет слать обновления
 // (например, адрес туннеля ngrok/cloudflared + /webhook)
-const WEBHOOK_URL = "https://telephone-lease-hay-geographical.trycloudflare.com"+"/webhook";
+const WEBHOOK_URL = "https://extremely-mary-mat-differ.trycloudflare.com"+"/webhook";
 
 export const httpApp = async (info) => {
   console.log(`Server is running: http://localhost:${info.port}`);
