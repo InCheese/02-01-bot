@@ -20,7 +20,7 @@ home-work1/
 ```
 
 - Файлы других этапов (`../01-simplest-bot` … `../07-hono-simple-backend`) из этой папки не менять, если не просили.
-- Секреты лежат на уровень выше папки — в `01-bot/token.mjs` (токен бота), `01-bot/weatherToken.mjs` (ключ WeatherAPI), `01-bot/webhookSecret.mjs`. Импорт из слоёв: `import TOKEN from "../../token.mjs"`. Все в `.gitignore`: никогда не коммитить, не выводить содержимое, не вставлять значения в код.
+- Секреты лежат в корне проекта — `token.mjs` (токен бота), `weatherToken.mjs` (ключ WeatherAPI), `webhookSecret.mjs`. Импорт из слоёв: `import TOKEN from "../token.mjs"`. Все в `.gitignore`: никогда не коммитить, не выводить содержимое, не вставлять значения в код.
 
 ## Git
 

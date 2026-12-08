@@ -1,5 +1,5 @@
-import TOKEN from "../../token.mjs";
-import WEBHOOK_SECRET from "../../webhookSecret.mjs";
+import TOKEN from "../token.mjs";
+import WEBHOOK_SECRET from "../webhookSecret.mjs";
 
 // Adapter — общение с внешним миром (Telegram Bot API)
 

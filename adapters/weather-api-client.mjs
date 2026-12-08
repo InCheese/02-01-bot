@@ -1,4 +1,4 @@
-import WEATHER_TOKEN from "../../weatherToken.mjs";
+import WEATHER_TOKEN from "../weatherToken.mjs";
 
 // Adapter — общение с WeatherAPI.com (текущая погода).
 // Возвращает данные, а не текст для пользователя: текст формирует use case.

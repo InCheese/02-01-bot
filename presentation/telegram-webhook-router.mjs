@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import WEBHOOK_SECRET from "../../webhookSecret.mjs";
+import WEBHOOK_SECRET from "../webhookSecret.mjs";
 import { telegramCommandRouter } from "./telegram-command-router.mjs";
 
 // Presentation — Telegram webhook router: маршруты, на которые Telegram присылает обновления (update).
